@@ -24,7 +24,7 @@ jobs:
 
     steps:
       -
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       -
         id: setup
         name: Set up GHC ${{ matrix.ghc_version }}
@@ -37,23 +37,6 @@ jobs:
           cabal configure
             --enable-test
             --test-show-details=streaming
-      -
-        # TODO: Remove these exclusions as packages are updated with 9.14
-        if: ${{ matrix.ghc_version == '9.14' }}
-        name: Add 9.14 flags
-        run: >
-          cabal configure
-          --enable-append
-          --allow-newer='aeson:*'
-          --allow-newer='boring:*'
-          --allow-newer='indexed-traversable-instances:*'
-          --allow-newer='indexed-traversable:*'
-          --allow-newer='ordered-containers:*'
-          --allow-newer='semialign:*'
-          --allow-newer='text-iso8601:*'
-          --allow-newer='these:*'
-          --allow-newer='time-compat:*'
-          --allow-newer='uuid-types:*'
       -
         if: ${{ matrix.oldest }}
         name: Use oldest dependencies
@@ -70,7 +53,7 @@ jobs:
         name: Get current month to clear cache
         run: echo "CURR_MONTH=$(date +%B)" | tee -a "$GITHUB_ENV"
       -
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ${{ steps.setup.outputs.cabal-store }}
           key: ${{ runner.os }}-cabal-cache-${{ env.CURR_MONTH }}-${{ matrix.ghc_version }}-${{ hashFiles('**/plan.json') }}
@@ -100,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       -
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       -
         name: Install hooky
         run: |
@@ -123,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       -
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       -
         id: setup
         name: Set up GHC
@@ -135,7 +118,7 @@ jobs:
         name: Create sdist bundle
         run: cabal sdist --output-directory=.
       -
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: skeletest-sdist
           path: skeletest-*.tar.gz

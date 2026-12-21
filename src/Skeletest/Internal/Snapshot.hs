@@ -1,4 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE LambdaCase #-}
@@ -38,7 +39,6 @@ import Control.Monad.Trans.Except qualified as Except
 import Control.Monad.Trans.Maybe qualified as Maybe
 import Control.Monad.Trans.State.Strict qualified as State
 import Data.Char (isAlpha, isPrint)
-import Data.Foldable qualified as Seq (toList)
 import Data.List (sortOn)
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Map.Merge.Strict qualified as Map
@@ -104,6 +104,10 @@ import UnliftIO.IORef (
   newIORef,
   readIORef,
  )
+
+#if !MIN_VERSION_containers(0, 8, 1)
+import Data.Foldable qualified as Seq (toList)
+#endif
 
 -- | A predicate checking if the input matches the snapshot.
 -- See the "Snapshot tests" section in the README.
@@ -383,7 +387,7 @@ finalizeUpdateSnapshotFixture testInfo newFileSnapshotsRef = do
     loadSnapshotFile snapshotPath >>= \case
       SnapshotFileLoadResult_Exists file -> pure file
       _ -> pure $ emptySnapshotFile (Text.pack testInfo.file)
-  newSnapshots <- Map.map Seq.toList <$> readIORef newFileSnapshotsRef
+  newSnapshots <- readIORef newFileSnapshotsRef
   let snapshots' = mergeSnapshots snapshotFile.snapshots newSnapshots
   when (snapshots' /= snapshotFile.snapshots) $ do
     modifyIORef' snapshotInfoStoreRef $ \store ->

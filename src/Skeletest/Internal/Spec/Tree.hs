@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DisambiguateRecordFields #-}
 {-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedRecordDot #-}
@@ -53,7 +54,6 @@ module Skeletest.Internal.Spec.Tree (
 import Control.Monad (guard, (>=>))
 import Control.Monad.Trans.Reader qualified as Trans
 import Control.Monad.Trans.Writer (Writer, execWriter, tell)
-import Data.Foldable qualified as Seq
 import Data.Functor.Identity (runIdentity)
 import Data.Maybe (catMaybes, mapMaybe)
 import Data.Sequence qualified as Seq
@@ -68,6 +68,10 @@ import Skeletest.Internal.Markers (
 import Skeletest.Internal.TestRunner (TestResult)
 import Skeletest.Internal.TestTargets (TestTarget, matchesTest)
 import Skeletest.Internal.TestTargets qualified as TestTargets
+
+#if !MIN_VERSION_containers(0, 8, 1)
+import Data.Foldable qualified as Seq (toList)
+#endif
 
 type Spec = SpecM ()
 

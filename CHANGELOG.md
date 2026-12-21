@@ -1,3 +1,11 @@
+## v0.4.4
+
+Runtime fixes:
+* Fix race condition that may cause the terminal output to not clear in-place correctly ([#124](https://github.com/brandonchinn178/skeletest/pull/124))
+
+Build fixes:
+* Fix build for `containers-0.8.1`
+
 ## v0.4.3
 
 Bug fixes:

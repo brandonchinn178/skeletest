@@ -34,7 +34,6 @@ import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Bifunctor (first)
 import Data.Dynamic (Dynamic, fromDynamic, toDyn)
 import Data.Foldable (foldlM)
-import Data.Foldable qualified as Seq (toList)
 import Data.Foldable1 qualified as Foldable1
 import Data.IORef (IORef, newIORef, readIORef, writeIORef)
 import Data.List.NonEmpty qualified as NonEmpty
@@ -57,6 +56,9 @@ import System.IO.Unsafe (unsafePerformIO)
 
 #if !MIN_VERSION_base(4, 20, 0)
 import Data.Foldable (foldl')
+#endif
+#if !MIN_VERSION_containers(0, 8, 1)
+import Data.Foldable qualified as Seq (toList)
 #endif
 
 -- | Register a CLI flag.
